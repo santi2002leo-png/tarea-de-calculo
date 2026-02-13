@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÁLCULO ADVENTURE // Mario Style Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #e2f7ff; margin: 0; }
+        h1, h2, h3 { font-family: 'Fredoka+One', cursive; }
+        .bg-nintendo-red { background-color: #e60012; }
+        
+        .mario-card {
+            background: white;
+            border: 4px solid #000;
+            border-radius: 25px;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.15);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .math-display {
+            font-size: 1.4rem;
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px dashed #d1d5db;
+            margin: 1rem 0;
+            color: #1f2937;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        .step-label {
+            background: #ffcc00;
+            color: black;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 2px solid black;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .world-badge {
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background: #ffcc00;
+            color: #000;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 3px solid #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+        }
+
+        .cartesian-grid {
+            background-color: #fff;
+            background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 3px solid #000;
+            height: 200px;
+            width: 100%;
+            position: relative;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+        }
+        .axis-x { position: absolute; width: 100%; height: 2px; background: #333; top: 50%; }
+        .axis-y { position: absolute; height: 100%; width: 2px; background: #333; left: 30%; }
+    </style>
+</head>
+<body>
+
+    <header class="bg-nintendo-red text-white py-16 text-center border-b-8 border-black">
+        <h1 class="text-6xl md:text-8xl drop-shadow-lg">SUPER CÁLCULO</h1>
+        <p class="text-2xl mt-4 font-bold">¡PASOS COMPLETOS Y DIBUJOS DE TUS APUNTES!</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto py-16 px-6">
+
+        <section class="mario-card border-blue-500">
+            <span class="world-badge">MUNDO 1</span>
+            <h2 class="text-3xl text-blue-600 mb-6 mt-4">Integración por Partes</h2>
+            
+            <div class="math-display">\[ \int x \ln x \, dx \]</div>
+
+            <p><span class="step-label">PASO 1</span> Identificamos los elementos usando ILATE:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-blue-50 border-2 border-blue-200 rounded-xl">
+                    \[ u = \ln x \]
+                    \[ du = \frac{1}{x} dx \]
+                </div>
+                <div class="p-4 bg-green-50 border-2 border-green-200 rounded-xl">
+                    \[ dv = x \, dx \]
+                    \[ v = \frac{x^2}{2} \]
+                </div>
+            </div>
+
+            <p class="mt-4"><span class="step-label">PASO 2</span> Aplicamos la fórmula \( uv - \int v \, du \):</p>
+            <div class="math-display">
+                \[ (\ln x) \left( \frac{x^2}{2} \right) - \int \left( \frac{x^2}{2} \right) \left( \frac{1}{x} \right) dx \]
+            </div>
+
+            <p><span class="step-label">PASO 3</span> Simplificamos e integramos el resto:</p>
+            <div class="math-display">
+                \[ \frac{x^2}{2} \ln x - \frac{1}{2} \int x \, dx \]
+            </div>
+
+            <p><span class="step-label">RESULTADO FINAL</span></p>
+            <div class="math-display font-bold text-blue-600 border-blue-600">
+                \[ \frac{x^2}{2} \ln x - \frac{x^2}{4} + C \]
+            </div>
+        </section>
+
+        <section class="mario-card border-green-500">
+            <span class="world-badge">MUNDO 2</span>
+            <h2 class="text-3xl text-green-600 mb-6 mt-4">Funciones Trigonométricas</h2>
+
+            <div class="cartesian-grid">
+                <div class="axis-x"></div><div class="axis-y"></div>
+                <svg viewBox="0 0 200 100" class="absolute w-full h-full">
+                    <path d="M 0 50 Q 50 0 100 50 T 200 50" fill="none" stroke="green" stroke-width="3" />
+                </svg>
+            </div>
+
+            <p><span class="step-label">EJERCICIO DE TUS IMÁGENES</span> Sustitución compleja:</p>
+            <div class="math-display">\[ \int \frac{\sin \sqrt{x}}{x} dx \]</div>
+            
+            <p><span class="step-label">PASO 1</span> Sea \( u = \sqrt{x} \), entonces \( u^2 = x \):</p>
+            <div class="math-display">\[ 2u \, du = dx \]</div>
+
+            <p><span class="step-label">PASO 2</span> Reemplazamos en la integral:</p>
+            <div class="math-display">\[ \int \frac{\sin(u)}{u^2} (2u \, du) = 2 \int \frac{\sin(u)}{u} du \]</div>
+            <p class="text-sm italic text-center">Nota: Esta es una integral especial (Seno integral).</p>
+        </section>
+
+        <section class="mario-card border-red-600">
+            <span class="world-badge" style="background: #e60012; color: white;">EXTRA: SYMBOLAB</span>
+            <h2 class="text-3xl text-red-600 mb-6 mt-4">Sustitución de Potencia Paso a Paso</h2>
+
+            <div class="cartesian-grid">
+                <div class="axis-x"></div><div class="axis-y"></div>
+                <svg viewBox="0 0 200 100" class="absolute w-full h-full">
+                    <path d="M 60 90 Q 70 85 85 15" fill="none" stroke="red" stroke-width="4" />
+                </svg>
+            </div>
+
+            <div class="math-display">\[ \int (1-x)^{30} \, dx \]</div>
+
+            <p><span class="step-label">PASO 1</span> Realizamos el cambio de variable:</p>
+            <div class="math-display">\[ u = 1 - x \implies du = -dx \]</div>
+
+            <p><span class="step-label">PASO 2</span> Ajustamos el signo e integramos:</p>
+            <div class="math-display">\[ -\int u^{30} \, du = -\frac{u^{31}}{31} + C \]</div>
+
+            <p><span class="step-label">PASO 3</span> Regresamos a la variable original:</p>
+            <div class="math-display font-bold text-red-600">\[ -\frac{(1-x)^{31}}{31} + C \]</div>
+        </section>
+
+        <section class="mario-card border-yellow-500">
+            <span class="world-badge">MUNDO 3</span>
+            <h2 class="text-3xl text-yellow-600 mb-6 mt-4">Fracciones Parciales</h2>
+            
+            <div class="math-display">\[ \int \frac{5x+3}{x^3-2x^2-3x} dx \]</div>
+
+            <p><span class="step-label">PASO 1</span> Factorizamos el denominador:</p>
+            <div class="math-display">\[ x(x-3)(x+1) \]</div>
+
+            <p><span class="step-label">PASO 2</span> Descomponemos en fracciones:</p>
+            <div class="math-display">\[ \frac{A}{x} + \frac{B}{x-3} + \frac{C}{x+1} \]</div>
+
+            <p><span class="step-label">PASO 3</span> Resolvemos el sistema (A=-1, B=3/2, C=-1/2):</p>
+            <div class="math-display">\[ -\ln|x| + \frac{3}{2}\ln|x-3| - \frac{1}{2}\ln|x+1| + C \]</div>
+        </section>
+
+        <section class="mario-card border-orange-500">
+            <span class="world-badge">MUNDO 4</span>
+            <h2 class="text-3xl text-orange-600 mb-6 mt-4">Áreas bajo la Curva</h2>
+            
+            <div class="cartesian-grid">
+                <div class="axis-x"></div><div class="axis-y"></div>
+                <svg viewBox="0 0 200 100" class="absolute w-full h-full">
+                    <path d="M 20 80 L 150 20" stroke="blue" stroke-width="2" />
+                    <path d="M 40 90 Q 80 100 130 40" stroke="orange" stroke-width="3" />
+                </svg>
+            </div>
+
+            <p><span class="step-label">PASO 1</span> Planteamos la integral entre las curvas:</p>
+            <div class="math-display">\[ A = \int_{-2}^{3} [ (x+4) - (x^2-2) ] dx \]</div>
+
+            <p><span class="step-label">PASO 2</span> Integramos término a término:</p>
+            <div class="math-display">\[ \left[ \frac{x^2}{2} + 4x - \frac{x^3}{3} + 2x \right]_{-2}^{3} = 25 \, u^2 \]</div>
+        </section>
+
+        <section class="mario-card border-red-500">
+            <span class="world-badge">MUNDO FINAL</span>
+            <h2 class="text-3xl text-red-600 mb-6 mt-4">Volumen y Longitud de Arco</h2>
+            
+            <p><span class="step-label">VOLUMEN</span> Alrededor del eje X:</p>
+            <div class="math-display">\[ V = \pi \int_{0}^{2} (8x - x^4) dx = \frac{48}{5}\pi \, u^3 \]</div>
+
+            <p><span class="step-label">LONGITUD</span> Curvas paramétricas:</p>
+            <div class="math-display">\[ S = \int_{0}^{\pi} \sqrt{(-4\sin t)^2 + (4\cos t)^2} dt = 4\pi \]</div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-12 bg-slate-900 text-white border-t-8 border-yellow-400">
+        <p class="text-2xl font-bold">¡Nivel Completado! 🚩</p>
+        <p class="mt-2 opacity-70">Replica exacta de tus apuntes y capturas de Symbolab</p>
+    </footer>
+
+</body>
+</html>
